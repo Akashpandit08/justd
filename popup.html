@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto Justdial Scraper</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { width: 500px; font-family: Arial, sans-serif; background: #f0f0f0; padding: 16px; }
+    .container { background: #fff; border-radius: 8px; padding: 20px; }
+    h1 { font-size: 22px; color: #e65c00; margin-bottom: 16px; }
+    h3 { font-size: 14px; color: #555; margin-bottom: 8px; }
+    textarea { width: 100%; height: 100px; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 12px; resize: vertical; }
+    button { padding: 10px; border: 0; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: bold; margin: 5px 0; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .primary-btn { background: #e65c00; color: #fff; width: 100%; }
+    .control-btn { flex: 1; margin: 0 3px; }
+    .start { background: #28a745; color: #fff; }
+    .stop { background: #dc3545; color: #fff; }
+    .export-btn { background: #17a2b8; color: #fff; width: 48%; display: inline-block; margin: 5px 1%; }
+    .clear-btn { background: #6c757d; color: #fff; width: 100%; }
+    .controls { display: flex; gap: 8px; margin: 15px 0; }
+    .progress-bar { height: 8px; background: #e0e0e0; border-radius: 4px; margin: 10px 0; overflow: hidden; }
+    .progress-fill { height: 100%; background: #e65c00; width: 0%; transition: width 0.3s ease; }
+    .stats { font-size: 12px; margin: 10px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #f8f9fa; padding: 10px; border-radius: 8px; }
+    .status-row { text-align: right; margin-bottom: 10px; }
+    .status-badge { padding: 4px 12px; border-radius: 20px; font-size: 12px; display: inline-block; }
+    .status-badge.idle { background: #e0e0e0; color: #555; }
+    .status-badge.running { background: #28a745; color: #fff; }
+    .status-badge.completed { background: #17a2b8; color: #fff; }
+    .example { background: #f8f9fa; padding: 10px; border-radius: 8px; font-size: 12px; margin: 10px 0; line-height: 1.5; }
+    .footer { font-size: 11px; color: #777; margin-top: 15px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Auto Justdial Scraper</h1>
+
+    <div class="status-row">
+      <span class="status-badge idle" id="statusBadge">Idle</span>
+    </div>
+
+    <h3>Enter Search Keywords</h3>
+    <textarea id="searchInput" placeholder="Enter search terms, one per line&#10;&#10;Examples:&#10;Gyms in Gurgaon&#10;Fitness centers in Delhi&#10;Yoga studios in Noida&#10;Salons in Bangalore"></textarea>
+
+    <div class="example">
+      <strong>Tip:</strong> Enter one search per line. The extension searches Justdial, collects business URLs, scrapes detail pages, and exports JSON or CSV.
+    </div>
+
+    <button id="addSearchesBtn" class="primary-btn">Add Searches</button>
+
+    <h3 style="margin-top: 15px;">Progress</h3>
+    <div class="progress-bar">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+    <div class="stats">
+      <div>Searches: <span id="searchCount">0</span></div>
+      <div>URLs Found: <span id="urlsFound">0</span></div>
+      <div>Scraped: <span id="scrapedCount">0</span></div>
+      <div>Failed: <span id="failedCount">0</span></div>
+    </div>
+
+    <div class="controls">
+      <button id="startBtn" class="control-btn start">Start</button>
+      <button id="stopBtn" class="control-btn stop" disabled>Stop</button>
+    </div>
+
+    <button id="exportJsonBtn" class="export-btn">Export JSON</button>
+    <button id="exportCsvBtn" class="export-btn">Export CSV</button>
+    <button id="clearBtn" class="clear-btn">Clear All</button>
+
+    <div class="footer">Install, add searches, start, then export when complete.</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Justdial Scraper",
+  "version": "2.0",
+  "description": "Auto search Justdial and scrape business data",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "tabs",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://www.justdial.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
